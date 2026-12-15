@@ -12,4 +12,4 @@ You will receive a response within 48 hours. If the vulnerability is confirmed, 
 
 ## License
 
-Apache 2.0 — see [LICENSE](LICENSE).
+Dual-licensed under MIT OR Apache-2.0 — see [LICENSE](LICENSE).
