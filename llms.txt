@@ -1,6 +1,6 @@
 # Governance Tuple Reference Implementation
 
-> Anonymized, MIT-licensed, standalone reference implementation for the paper
+> Anonymized, dual-licensed (MIT OR Apache-2.0), standalone reference implementation for the paper
 > "The Governance Tuple: An Atomic Record for Auditable Agentic AI Decision-Making"
 
 ## Overview
@@ -69,7 +69,7 @@ ENABLE_IDP env var (default: true). Fail-closed: governance validation is mandat
 - pytest for tests (optional)
 
 ## License
-MIT
+MIT OR Apache-2.0
 
 ## Links
 - [Primitives schema](primitives.md)

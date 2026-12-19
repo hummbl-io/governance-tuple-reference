@@ -2,8 +2,7 @@
 
 > **Canonical Monorepo Notice:** Production implementations of these governance tuple primitives are maintained in [`hummbl-io/oss`](https://github.com/hummbl-io/oss) under [`packages/python/hummbl-tuples`](https://github.com/hummbl-io/oss/tree/main/packages/python/hummbl-tuples) (`pip install hummbl-tuples`) and [`packages/python/hummbl-governance`](https://github.com/hummbl-io/oss/tree/main/packages/python/hummbl-governance) (`pip install hummbl-governance`).
 
-
-An anonymized, MIT-licensed, standalone reference implementation of the
+An anonymized, dual-licensed (MIT OR Apache-2.0), standalone reference implementation of the
 primitives described in the paper:
 
 > **The Governance Tuple: An Atomic Record for Auditable Agentic AI Decision-Making**
@@ -44,7 +43,9 @@ governance-tuple-reference/
   organization_methods.md   Institutional context and design rationale
   index.html                Landing page for reviewers
   llms.txt                  Machine-readable project summary
-  LICENSE                   MIT license
+  LICENSE                   Dual-license notice (MIT OR Apache-2.0)
+  LICENSE-MIT               MIT license text
+  LICENSE-APACHE            Apache License 2.0 text
   pyproject.toml            Minimal project config (Python 3.11+, no deps)
   .gitignore
 ```
@@ -122,7 +123,7 @@ Tests cover:
 
 ## License
 
-MIT -- see [LICENSE](LICENSE).
+Dual-licensed under MIT OR Apache-2.0 -- see [LICENSE](LICENSE) for the notice and [LICENSE-MIT](LICENSE-MIT) / [LICENSE-APACHE](LICENSE-APACHE) for the full texts.
 
 ## Paper
 
