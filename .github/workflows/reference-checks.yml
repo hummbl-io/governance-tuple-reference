@@ -1,0 +1,59 @@
+name: Reference checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the sample path and scan this checkout
+        shell: bash
+        env:
+          VERSION: '8.30.1'
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          set -euo pipefail
+          tools="$(mktemp -d "$RUNNER_TEMP/gitleaks.XXXXXXXX")"
+          archive="$tools/gitleaks.tar.gz"
+          curl --proto '=https' --fail --silent --show-error --location --retry 3 \
+            "https://github.com/gitleaks/gitleaks/releases/download/v$VERSION/gitleaks_${VERSION}_linux_x64.tar.gz" \
+            --output "$archive"
+          printf '%s  %s\n' "$SHA256" "$archive" | sha256sum --check -
+          tar -xzf "$archive" -C "$tools" gitleaks
+          export PATH="$tools:$PATH"
+          python3 -I .github/check_sample_scan.py
+          gitleaks dir . --config .gitleaks.toml --redact --no-banner
+
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Verify the published sample
+        run: python -I verify_chain.py sample_governance_log.jsonl
+      - name: Install pinned test dependencies
+        run: |
+          python -I -m pip install --require-hashes --only-binary=:all: -r .github/requirements-tests.txt
+      - name: Run the reference tests
+        env:
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+        run: python -m pytest -q tests

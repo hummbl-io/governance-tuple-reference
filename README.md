@@ -14,11 +14,15 @@ repository at a stable, citable location.
 
 ## Quick Start
 
+Use Python 3.11 or later in a virtual environment. The verifier uses only
+the standard library. Install the test extra to run pytest.
+
 ```bash
 # Verify hash-chain integrity of the sample governance log
 python verify_chain.py sample_governance_log.jsonl
 
 # Run the test suite
+python -m pip install '.[test]'
 python -m pytest tests/ -v
 ```
 
@@ -103,9 +107,27 @@ where `tau_o` is the per-risk-tier threshold:
 python verify_chain.py sample_governance_log.jsonl
 ```
 
-This walks every JSONL entry and confirms each entry's `previous_hash` matches
-the SHA-256 of the prior entry's canonical JSON. The genesis entry must have
-`previous_hash: null`.
+Expect 50 verified entries. The first entry in the published sample omits
+`previous_hash`. The remaining 49 refer to the preceding entry. The
+[fixture test](tests/test_published_sample.py) checks both the verification
+result and the published count.
+
+### Secret scanning
+
+The [reference workflow](.github/workflows/reference-checks.yml) runs
+[Gitleaks 8.30.1](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1)
+on the current checkout, including the sample log. To repeat it locally with
+that version on your PATH, run these commands from the repository root.
+
+```bash
+python -I .github/check_sample_scan.py
+gitleaks dir . --config .gitleaks.toml --redact --no-banner
+```
+
+The first command checks for a harmless marker in a temporary file with the
+sample's name. The second applies the default rules to the actual checkout.
+Git history is outside the scope of this check. Keep real credentials and
+production records out of sample data.
 
 ### Test Suite
 

@@ -1,10 +1,5 @@
 title = "governance-tuple-reference gitleaks config"
 
+# Apply the default rules to the sample log as well as the reference code.
 [extend]
 useDefault = true
-
-[[allowlists]]
-description = "Synthetic UUIDv4 token_id / capability_token_id sample entries in sample_governance_log.jsonl"
-paths = [
-    '''^sample_governance_log\.jsonl$''',
-]
